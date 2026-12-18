@@ -19,6 +19,7 @@ class Material extends Model
         'description',
         'specification',
         'unit',
+        'unit_price',
         'availability',
     ];
 

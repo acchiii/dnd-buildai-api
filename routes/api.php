@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SupplierController;
 
@@ -22,6 +23,10 @@ Route::post('/inquiry', [InquiryController::class, 'submit']);
 
 //Suppliers
 Route::post('/supplier', [SupplierController::class, 'create']);
+
+//Materials
+Route::post('/material', [MaterialController::class, 'create']);
+
 
 
 //Projects

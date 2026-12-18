@@ -28,7 +28,7 @@ class MaterialController extends Controller
             'description' => 'nullable|string',
             'specification' => 'nullable|string',
             'unit' => 'required|string|max:20',
-            'unitprice' => 'required|numeric|decimal:0,2|min:0|max:99999999.99',
+            'unit_price' => 'required|numeric|decimal:0,2|min:0|max:99999999.99',
             'availability' => 'required|string',
         ]);
 
@@ -39,7 +39,7 @@ class MaterialController extends Controller
             'description' => $validated['description'],
             'specification' => $validated['specification'],
             'unit' => $validated['unit'],
-            'unitprice' => $validated['unit_price'],
+            'unit_price' => $validated['unit_price'],
             'availability' => $validated['availability'],
         ]);
 
