@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SupplierController;
 
 Route::get('/', function(){
     return view('api');
@@ -18,8 +19,15 @@ Route::post('/login', [AuthController::class, 'login']);
 // Inquiry
 Route::post('/inquiry', [InquiryController::class, 'submit']);
 
+
+//Suppliers
+Route::post('/supplier', [SupplierController::class, 'create']);
+
+
 //Projects
 Route::post('/project', [ProjectController::class, 'create']);
+
+
 
 
 
