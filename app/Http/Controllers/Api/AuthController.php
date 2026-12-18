@@ -12,6 +12,7 @@ class AuthController extends Controller
 {
     // REGISTER
     protected $apptoken = 'dndbuildaiapp';
+
     public function register(Request $request)
     {
         $validated = $request->validate([
@@ -20,6 +21,7 @@ class AuthController extends Controller
             'email' => 'required|email|max:100|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
             'contact_number' => 'nullable|string|max:20',
+            'role' => 'sometimes|in:client',
         ]);
 
         $user = User::create([
@@ -50,7 +52,7 @@ class AuthController extends Controller
 
         $user = User::where('email', $validated['email'])->first();
 
-        if (!$user || !Hash::check(
+        if (! $user || ! Hash::check(
             $validated['password'],
             $user->password_hash
         )) {
