@@ -7,59 +7,36 @@ use Illuminate\Http\Request;
 
 class InquiryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
+    
+    public function submit(Request $request){
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        $validated = $request->validate([
+            // 'user_id' => '',
+            'project_type' => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'preferred_location' => 'required|string|max:100',
+            'room_photo_path' => 'required|string|max:255',
+            'status' => 'required|string',
+            'room_height' => 'nullable|numeric|min:0|max:999.99',
+            'room_width' => 'nullable|numeric|min:0|max:999.99',
+            // 'room_width' => '',
+        ]);
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Inquiry $inquiry)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Inquiry $inquiry)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Inquiry $inquiry)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Inquiry $inquiry)
-    {
-        //
+        $inquiry = Inquiry::create([
+            'user_id' => $request->user_id,
+            'project_type' => $validated['project_type'],
+            'description' => $validated['description'],
+            'preferred_location' => $validated['preferred_location'],
+            'room_photo_path' => $validated['room_photo_path'],
+            'status' => $validated['status'],
+            'room_height' => $validated['room_height'],
+            'room_width' => $validated['room_width']
+        ]);
+        
+        return response()->json([
+            'status' => 200,
+            'message' => "Inquiry Submitted",
+            'inquiry' => $inquiry
+        ]);
     }
 }
