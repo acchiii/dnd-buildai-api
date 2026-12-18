@@ -21,7 +21,7 @@ class ProjectController extends Controller
     public function create(Request $request)
     {
         $validated = $request->validate([
-            'details' => 'required|text',
+            'details' => 'required|string',
             'visualization_path' => 'required|string',
             'project_status' => 'required|string',
             'date_started' => 'nullable|date'
