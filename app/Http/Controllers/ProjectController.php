@@ -22,41 +22,36 @@ class ProjectController extends Controller
     }
 
     
-    public function createProject(Request $request)
-    {
-
-        try {
+    
+public function createProject(Request $request)
+{
+    try {
         $validated = $request->validate([
+            'inquiry_id' => 'required|exists:inquiries,inquiry_id',
             'details' => 'required|string',
             'visualization_path' => 'required|string',
             'project_status' => 'required|string',
             'date_started' => 'nullable|date'
         ]);
 
-        $project = Project::create([
-            'inquiry_id' => $request->inquiry_id,
-            'details' => $validated['details'],
-            'visualization_path' => $validated['visualization_path'],
-            'project_status' => $validated['project_status'],
-            'date_started' => $validated['date_started']
-
-        ]);
+        $project = Project::create($validated);
 
         return response()->json([
-            'status'=> 200,
-            'message'=> 'Project created.',
+            'status' => 200,
+            'message' => 'Project created successfully.',
             'data' => $project
-        ]);
+        ], 201);
 
-        } catch(Throwable $e){
-             return response()->json([
-            'status'=> 404,
-            'message'=> $e->getMessage(),
+    } catch (Throwable $e) {
+        return response()->json([
+            'status' => 404,
+            'message' => 'Failed to create project.',
+            'error' => config('app.debug') ? $e->getMessage() : null,
             'data' => []
-        ]);
-
-        }
+        ], 500);
     }
+}
+
 
 
     
