@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+Use Throwable;
 
 class MaterialController extends Controller
 {
@@ -12,7 +13,7 @@ class MaterialController extends Controller
      * Display a listing of the resource.
      */
 
-    public function getMaterialsList($supplier_id){
+    public function getMaterials($supplier_id){
         $materials = Material::where('supplier_id', $supplier_id)->get();
         return response()->json([
         'status' => $materials->isNotEmpty() ? 200:404,
@@ -20,15 +21,8 @@ class MaterialController extends Controller
         'data' => $materials
     ]);
     }
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(Request $request)
+    
+    public function createMaterial(Request $request)
     {
         //
         $validated = $request->validate([
@@ -68,43 +62,68 @@ class MaterialController extends Controller
 
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+
+    public function updateMaterial(Request $request, $material_id)
     {
-        //
+        
+    try{
+    $validated = $request->validate([
+            'supplier_id' => 'required|numeric',
+            'material_name' => [
+            'required',
+            'string',
+            Rule::unique('materials', 'material_name')->where('supplier_id', $request->supplier_id)
+            ],
+            'category' => 'required|string|max:50',
+            'description' => 'nullable|string',
+            'specification' => 'nullable|string',
+            'unit' => 'required|string|max:20',
+            'unit_price' => 'required|numeric|decimal:10,2|min:0|max:99999999.99',
+            'availability' => 'required|string',
+            [
+                'material_name.unique' => 'The material already exist in selected supplier.'
+            ]
+    ]);
+
+    $update = Material::findOrFail($material_id);
+
+    $update->update();
+     return response()->json([
+            'status' => 404,
+            'message' => "Material updated.",
+            'data' => $update
+        ]);
+    
+     } catch (Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => '[\'Error\']'
+        ]);
+    }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Material $material)
+  
+    public function deleteMaterial($material_id)
     {
-        //
+
+    try{
+        $material = Material::findOrFail($material_id);
+        $delete = $material->delete();
+
+         return response()->json([
+            'status'=> 200,
+            'message'=> 'Material added.',
+            'data'=> $material
+        ]);
+
+    }catch(Throwable $err){
+         return response()->json([
+            'status'=> 404,
+            'message'=> $err->getMessage(),
+            'data'=> $material
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Material $material)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Material $material)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Material $material)
-    {
-        //
     }
 }

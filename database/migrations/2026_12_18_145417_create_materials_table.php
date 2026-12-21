@@ -21,7 +21,9 @@ return new class extends Migration
             $table->string('unit');
             $table->decimal('unit_price', 10, 2);
             $table->enum('availability', [
-                'Available', 'Limited', 'Unavailable'
+                'Available', 
+                'Limited', 
+                'Unavailable'
             ]);
             $table->dateTime('date_updated')->useCurrent();
         });

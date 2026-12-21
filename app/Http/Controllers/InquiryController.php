@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Estimate;
 use App\Models\Inquiry;
 use Illuminate\Http\Request;
+use Throwable;
 
 class InquiryController extends Controller
 {
@@ -48,5 +50,57 @@ public function getInquiries( $user_id){
             'message' => "Inquiry Submitted",
             'data' => $inquiry
         ]);
+    }
+
+    public function deleteInquiry($inquiry_id){
+
+
+    try{
+        $inquiry = Inquiry::findOrFail($inquiry_id);
+        $inquiry->delete();
+        return response()->json([
+            'status' => 200,
+            'message' => "Inquiry with ID: " . $inquiry_id . " is deleted.",
+            'data' => $inquiry
+        ]);
+    } catch (Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => '[\'Error\']'
+        ]);
+    }
+
+    }
+    public function updateInquiry(Request $request, $estimate_id){
+
+    try{
+    $validated = $request->validate([
+            'project_type' => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'preferred_location' => 'required|string|max:100',
+            'room_photo_path' => 'required|string|max:255',
+            'status' => 'required|string',
+            'room_height' => 'nullable|numeric|min:0|max:999.99',
+            'room_width' => 'nullable|numeric|min:0|max:999.99',
+    ]);
+
+    $update = Inquiry::findOrFail($estimate_id);
+
+    $update->update();
+     return response()->json([
+            'status' => 404,
+            'message' => "Inquiry updated.",
+            'data' => $update
+        ]);
+    
+     } catch (Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => '[\'Error\']'
+        ]);
+    }
+
     }
 }

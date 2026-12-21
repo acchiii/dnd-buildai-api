@@ -4,106 +4,108 @@ namespace App\Http\Controllers;
 
 use App\Models\Estimate;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class EstimateController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function estimate(Request $request){
-
-    $validated = $request->validate([
-        'materials_list' => 'required|string',
-        'estimated_cost' => 'required|numeric|decimal:0,2',
-    ]);
-
-     try {
-
-        $estimate = Estimate::create([
-            'project_id' => $validated['project_id'],
-            'materials_list' => $validated['materials_list'],
-            'estimated_cost' => $validated['estimated_cost'],
+    // CREATE
+    public function createEstimation(Request $request)
+    {
+        $validated = $request->validate([
+            'project_id' => 'required|integer|exists:projects,project_id',
+            'materials_list' => 'required|string',
+            'estimated_cost' => 'required|numeric|decimal:0,2',
         ]);
 
+        try {
+            $estimate = Estimate::create($validated);
+
+            return response()->json([
+                'status' => 201,
+                'message' => 'Estimate created successfully.',
+                'data' => $estimate
+            ], 201);
+
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Failed to create estimate.',
+                'error' => config('app.debug') ? $e->getMessage() : null
+            ], 500);
+        }
+    }
+
+    // READ - GET ALL ESTIMATES BY PROJECT
+    public function getEstimation($project_id)
+    {
+        $list = Estimate::where('project_id', $project_id)->get();
+
         return response()->json([
             'status' => 200,
-            'message' => 'Estimate created successfully.',
-            'estimate' => $estimate
-        ], 201);
-
-    } catch (\Throwable $e) {
-
-        // Log::error('Estimate creation failed: ' . $e->getMessage());
-
-        return response()->json([
-            'status' => 404,
-            'message' => 'Failed to create estimate.',
-            'error' => config('app.debug') ? $e->getMessage() : null
-        ], 500);
-    }
-    }
-
-    public function getEstimation($project_id){
-
-    $list = Estimate::where('project_id',$project_id)->get();
-
-      return response()->json([
-            'status' => 200,
-            'message' => "Estimation saved.",
+            'message' => 'Estimates retrieved successfully.',
             'data' => $list
         ]);
-
-    }
-    public function index()
-    {
-        //
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    // UPDATE
+    public function updateEstimation(Request $request, $estimate_id)
     {
-        //
+        $validated = $request->validate([
+            'materials_list' => 'sometimes|required|string',
+            'estimated_cost' => 'sometimes|required|numeric|decimal:0,2',
+        ]);
+
+        try {
+            $estimate = Estimate::findOrFail($estimate_id);
+
+            $estimate->update($validated);
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Estimate updated successfully.',
+                'data' => $estimate
+            ]);
+
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Estimate not found.'
+            ], 404);
+
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Failed to update estimate.',
+                'error' => config('app.debug') ? $e->getMessage() : null
+            ], 500);
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // DELETE
+    public function deleteEstimation($estimate_id)
     {
-        //
-    }
+        try {
+            $estimate = Estimate::findOrFail($estimate_id);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Estimate $estimate)
-    {
-        //
-    }
+            $estimate->delete();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Estimate $estimate)
-    {
-        //
-    }
+            return response()->json([
+                'status' => 200,
+                'message' => 'Estimate deleted successfully.'
+            ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Estimate $estimate)
-    {
-        //
-    }
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Estimate not found.'
+            ], 404);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Estimate $estimate)
-    {
-        //
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => 'Failed to delete estimate.',
+                'error' => config('app.debug') ? $e->getMessage() : null
+            ], 500);
+        }
     }
 }

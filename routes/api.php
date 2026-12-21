@@ -19,23 +19,30 @@ Route::post('/login', [AuthController::class, 'login']);
 
 
 // Inquiry
-Route::post('/inquiry', [InquiryController::class, 'submit']);
-Route::get('/inquiry/{user_id}', [InquiryController::class, 'getInquiries']);
+Route::post('/inquiry', [InquiryController::class, 'createInquiry']);
+Route::get('/inquiry/{user_id}', [InquiryController::class, 'getInquiry']);
+Route::put('/inquiry/update', [InquiryController::class, 'updateInquiry']);
+Route::delete('/inquiry/{inquiry_id}', [InquiryController::class, 'deleteInquiry']);
 
 
 //Suppliers
 Route::post('/supplier', [SupplierController::class, 'create']);
 Route::get('/supplier', [SupplierController::class, 'getSuppliersList']);
-
+// Route::put('/supplier', [InquiryController::class, 'updateInquiries']);
+// Route::delete('/supplier/{inquiry_id}', [InquiryController::class, 'deleteInquiries']);
 
 //Materials
-Route::post('/material', [MaterialController::class, 'create']);
-Route::get('/material/{supplier_id}', [MaterialController::class, 'getMaterialsList']);
+Route::post('/material', [MaterialController::class, 'createMaterial']);
+Route::get('/material/{supplier_id}', [MaterialController::class, 'getMaterials']);
+Route::put('/material', [MaterialController::class, 'updateMaterial']);
+Route::delete('/material/{material_id}', [MaterialController::class, 'deleteMaterial']);
 
 
 //estimations
-Route::post('/estimate', [EstimateController::class, 'estimate']);
+Route::post('/estimate', [EstimateController::class, 'createEstimation']);
 Route::get('/estimate/{project_id}', [EstimateController::class, 'getEstimation']);
+Route::put('/estimate/update', [EstimateController::class, 'updateEstimation']);
+Route::delete('/estimate/{estimate_id}', [EstimateController::class, 'deleteEstimation']);
 
 //Projects
 Route::post('/project', [ProjectController::class, 'create']);

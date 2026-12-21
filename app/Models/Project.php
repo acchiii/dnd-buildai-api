@@ -16,7 +16,7 @@ class Project extends Model
         'details',
         'visualization_path',
         'project_status',
-        'project_status',
+        // 'project_status',
         'date_started'
     ];
 
