@@ -216,7 +216,7 @@
         </main>
 
         <footer>
-            &copy; 2026 DND BUILD AI. ALL RIGHTS RESERVED.
+             SACIL GWAPO
         </footer>
     </section>
 
