@@ -4,32 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Throwable;
 
 class ProjectController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    public function getProjectList($user_id){
+  
+    public function getProjects($user_id){
 
     $projects = Project::where('user_id', $user_id)->get();
 
     return response()->json([
         'status' => $projects->isNotEmpty() ? 200:404,
         'message' => $projects->isNotEmpty() ? 'OK':'Empty', 
-        'projects' => $projects
+        'data' => $projects
     ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(Request $request)
+    
+    public function createProject(Request $request)
     {
         $validated = $request->validate([
             'details' => 'required|string',
@@ -50,47 +43,62 @@ class ProjectController extends Controller
         return response()->json([
             'status'=> 200,
             'message'=> 'Project created.',
-            'project' => $project
+            'data' => $project
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+
+    
+    public function updateProject(Request $request,  $project_id)
     {
-        //
+         try{
+         $validated = $request->validate([
+            'details' => 'required|string',
+            'visualization_path' => 'required|string',
+            'project_status' => 'required|string',
+            'date_started' => 'nullable|date'
+        ]);
+
+        $update = Project::findOrFail($project_id);
+        $update->update();
+        return response()->json([
+            'status'=> 200,
+            'message' => 'Project info updated.',
+            'data' => $update
+        ]);
+        
+        }catch(Throwable $err){
+             return response()->json([
+            'status'=> 404,
+            'message' => $err->getMessage(),
+            'data' => ['Err']
+        ]);
+        
+        }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Project $project)
+    
+    public function deleteProject($project_id)
     {
-        //
-    }
+        
+    try{
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Project $project)
-    {
-        //
-    }
+    $project = Project::findOrFail($project_id);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Project $project)
-    {
-        //
-    }
+    $project->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Project $project)
-    {
-        //
+     return response()->json([
+            'status'=> 200,
+            'message' => 'Supplier deleted.',
+            'data' => $project
+        ]);
+        
+        }catch(Throwable $err){
+             return response()->json([
+            'status'=> 404,
+            'message' => $err->getMessage(),
+            'data' => ['Err']
+        ]);
+        }
     }
 }

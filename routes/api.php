@@ -8,6 +8,7 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SupplierController;
+use App\Models\Project;
 
 Route::get('/', function(){
     return view('api');
@@ -26,15 +27,15 @@ Route::delete('/inquiry/{inquiry_id}', [InquiryController::class, 'deleteInquiry
 
 
 //Suppliers
-Route::post('/supplier', [SupplierController::class, 'create']);
-Route::get('/supplier', [SupplierController::class, 'getSuppliersList']);
-// Route::put('/supplier', [InquiryController::class, 'updateInquiries']);
-// Route::delete('/supplier/{inquiry_id}', [InquiryController::class, 'deleteInquiries']);
+Route::post('/supplier', [SupplierController::class, 'createSupplier']);
+Route::get('/supplier', [SupplierController::class, 'getSupplier']);
+Route::put('/supplier/update', [SupplierController::class, 'updateSupplier']);
+Route::delete('/supplier/{supplier_id}', [SupplierController::class, 'deleteSupplier']);
 
 //Materials
 Route::post('/material', [MaterialController::class, 'createMaterial']);
 Route::get('/material/{supplier_id}', [MaterialController::class, 'getMaterials']);
-Route::put('/material', [MaterialController::class, 'updateMaterial']);
+Route::put('/material/update', [MaterialController::class, 'updateMaterial']);
 Route::delete('/material/{material_id}', [MaterialController::class, 'deleteMaterial']);
 
 
@@ -45,9 +46,10 @@ Route::put('/estimate/update', [EstimateController::class, 'updateEstimation']);
 Route::delete('/estimate/{estimate_id}', [EstimateController::class, 'deleteEstimation']);
 
 //Projects
-Route::post('/project', [ProjectController::class, 'create']);
-Route::get('/project/{user_id}', [ProjectController::class, 'getProjectList']);
-
+Route::post('/project', [ProjectController::class, 'createProject']);
+Route::get('/project/{user_id}', [ProjectController::class, 'getProjects']);
+Route::put('/project/update', [ProjectController::class, 'updateProject']);
+Route::delete('/project/{project_id}', [ProjectController::class, 'deleteProject']);
 
 
 
