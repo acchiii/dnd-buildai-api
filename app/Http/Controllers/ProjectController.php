@@ -15,6 +15,17 @@ class ProjectController extends Controller
         //
     }
 
+    public function getProjectList($user_id){
+
+    $projects = Project::where('user_id', $user_id)->get();
+
+    return response()->json([
+        'status' => $projects->isNotEmpty() ? 200:404,
+        'message' => $projects->isNotEmpty() ? 'OK':'Empty', 
+        'projects' => $projects
+    ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

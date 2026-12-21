@@ -4,12 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
 
 class SupplierController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+
+    public function getSuppliersList(){
+
+    $list = Supplier::all();
+        return response()->json([
+        'status' => $list->isNotEmpty() ? 200:404,
+        'message' => $list->isNotEmpty() ? 'OK':'Empty', 
+        'data' => $list
+    ]);
+    }
     public function index()
     {
         //
@@ -21,9 +33,15 @@ class SupplierController extends Controller
     public function create(Request $request)
     {
         $validated = $request->validate([
-            'supplier_name' => 'required|string',
+            'supplier_name' => [
+                'required',
+                'string',
+                Rule::unique('suppliers', 'supplier_name')
+            ],
             'contact_number' => 'required|string',
             'address' => 'required|string|max:150',
+
+            ['supplier_name.unique' => 'Supplier Already Exist!']
         ]);
 
 
@@ -36,7 +54,7 @@ class SupplierController extends Controller
         return response()->json([
             'status'=> 200,
             'message'=> "Supplier added.",
-            'supplier' => $supplier
+            'data' => $supplier
 
         ]);
         

@@ -7,6 +7,16 @@ use Illuminate\Http\Request;
 
 class InquiryController extends Controller
 {
+
+public function getInquiries( $user_id){
+    $inquiry = Inquiry::where('user_id', $user_id)->get();
+
+    return response()->json([
+        'status' => $inquiry->isNotEmpty() ? 200:404,
+        'message' => $inquiry->isNotEmpty() ? 'OK':'Empty', 
+        'data' => $inquiry
+    ]);
+}
     
     public function submit(Request $request){
 
@@ -36,7 +46,7 @@ class InquiryController extends Controller
         return response()->json([
             'status' => 200,
             'message' => "Inquiry Submitted",
-            'inquiry' => $inquiry
+            'data' => $inquiry
         ]);
     }
 }

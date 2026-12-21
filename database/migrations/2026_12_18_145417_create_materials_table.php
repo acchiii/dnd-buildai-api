@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('materials', function (Blueprint $table) {
             $table->id('material_id');
-            $table->unsignedBigInteger('supplier_id');
+            $table->foreignId('supplier_id')->constrained('suppliers', 'supplier_id')->cascadeOnDelete();
             $table->string('material_name');
             $table->string('category');
-            $table->text('description');
-            $table->string('specification');
+            $table->text('description')->nullable();
+            $table->string('specification')->nullable();
             $table->string('unit');
             $table->decimal('unit_price', 10, 2);
             $table->enum('availability', [

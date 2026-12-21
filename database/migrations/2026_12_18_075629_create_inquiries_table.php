@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('inquiries', function (Blueprint $table) {
 
             $table->id('inquiry_id');
-            $table->unsignedBigInteger('user_id');
+            $table->foreignId('user_id')->constrained('users','user_id')->cascadeOnDelete();
             $table->string('project_type', 100);
             $table->text('description');
             $table->string('preferred_location', 150);

@@ -38,7 +38,7 @@ class AuthController extends Controller
         return response()->json([
             'status' => 200,
             'message' => 'Registration successful.',
-            'user' => $user,
+            'data' => $user,
             'token' => $token,
         ], 201);
     }
@@ -65,8 +65,9 @@ class AuthController extends Controller
         $token = $user->createToken('dndbuildaiapp')->plainTextToken;
 
         return response()->json([
+            'status' => 200,
             'message' => 'Login successful.',
-            'user' => $user,
+            'data' => $user,
             'token' => $token,
         ]);
     }
