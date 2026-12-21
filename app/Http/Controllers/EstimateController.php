@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Estimate;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Throwable;
 
 class EstimateController extends Controller
 {
@@ -28,7 +29,7 @@ class EstimateController extends Controller
 
         } catch (\Throwable $e) {
             return response()->json([
-                'status' => 500,
+                'status' => 404,
                 'message' => 'Failed to create estimate.',
                 'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
@@ -38,6 +39,7 @@ class EstimateController extends Controller
     // READ - GET ALL ESTIMATES BY PROJECT
     public function getEstimation($project_id)
     {
+        try{
         $list = Estimate::where('project_id', $project_id)->get();
 
         return response()->json([
@@ -45,6 +47,13 @@ class EstimateController extends Controller
             'message' => 'Estimates retrieved successfully.',
             'data' => $list
         ]);
+        }catch(Throwable $err){
+         return response()->json([
+            'status'=> 404,
+            'message'=> $err->getMessage(),
+            'data'=> []
+        ]);
+    }
     }
 
     // UPDATE

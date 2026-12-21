@@ -45,8 +45,8 @@ public function createProject(Request $request)
     } catch (Throwable $e) {
         return response()->json([
             'status' => 404,
-            'message' => 'Failed to create project.',
-            'error' => config('app.debug') ? $e->getMessage() : null,
+            'message' => config('app.debug') ? $e->getMessage() : null,
+            // 'error' => config('app.debug') ? $e->getMessage() : null,
             'data' => []
         ], 500);
     }

@@ -14,12 +14,20 @@ class MaterialController extends Controller
      */
 
     public function getMaterials($supplier_id){
+        try{
         $materials = Material::where('supplier_id', $supplier_id)->get();
         return response()->json([
         'status' => $materials->isNotEmpty() ? 200:404,
         'message' => $materials->isNotEmpty() ? 'OK':'Empty', 
         'data' => $materials
     ]);
+    }catch(Throwable $err){
+         return response()->json([
+            'status'=> 404,
+            'message'=> $err->getMessage(),
+            'data'=> []
+        ]);
+    }
     }
     
     public function createMaterial(Request $request)

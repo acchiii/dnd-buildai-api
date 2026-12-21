@@ -10,7 +10,7 @@ use Throwable;
 class InquiryController extends Controller
 {
 
-public function getInquiries( $user_id){
+public function getInquiry($user_id){
     $inquiry = Inquiry::where('user_id', $user_id)->get();
 
     return response()->json([
@@ -20,15 +20,16 @@ public function getInquiries( $user_id){
     ]);
 }
     
-    public function submit(Request $request){
+    public function createInquiry(Request $request){
 
+    try{
         $validated = $request->validate([
             // 'user_id' => '',
             'project_type' => 'required|string|max:100',
             'description' => 'nullable|string',
             'preferred_location' => 'required|string|max:100',
             'room_photo_path' => 'required|string|max:255',
-            'status' => 'required|string',
+            'status' => 'sometimes|string',
             'room_height' => 'nullable|numeric|min:0|max:999.99',
             'room_width' => 'nullable|numeric|min:0|max:999.99',
             // 'room_width' => '',
@@ -50,6 +51,14 @@ public function getInquiries( $user_id){
             'message' => "Inquiry Submitted",
             'data' => $inquiry
         ]);
+
+           }catch(Throwable $err){
+         return response()->json([
+            'status'=> 404,
+            'message'=> $err->getMessage(),
+            'data'=> []
+        ]);
+    }
     }
 
     public function deleteInquiry($inquiry_id){
