@@ -399,10 +399,10 @@
                 intelligent technology, automation, and AI-assisted solutions.
             </p>
 
-            <div class="api-card">
+            {{-- <div class="api-card">
                 <span class="api-label">Application Interface</span>
                 <span class="api-name">DND BUILD AI API</span>
-            </div>
+            </div> --}}
 
             <button type="button" class="discover-button" id="discoverButton" aria-expanded="false" aria-controls="discoverPanel">
                 Discover API
