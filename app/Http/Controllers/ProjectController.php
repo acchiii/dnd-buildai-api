@@ -24,6 +24,8 @@ class ProjectController extends Controller
     
     public function createProject(Request $request)
     {
+
+        try {
         $validated = $request->validate([
             'details' => 'required|string',
             'visualization_path' => 'required|string',
@@ -45,6 +47,15 @@ class ProjectController extends Controller
             'message'=> 'Project created.',
             'data' => $project
         ]);
+
+        } catch(Throwable $e){
+             return response()->json([
+            'status'=> 404,
+            'message'=> $e->getMessage(),
+            'data' => []
+        ]);
+
+        }
     }
 
 

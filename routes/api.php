@@ -8,7 +8,6 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SupplierController;
-use App\Models\Project;
 
 Route::get('/', function(){
     return view('api');
@@ -19,7 +18,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 
-// Inquiry
+// inquiry
 Route::post('/inquiry', [InquiryController::class, 'createInquiry']);
 Route::get('/inquiry/{user_id}', [InquiryController::class, 'getInquiry']);
 Route::put('/inquiry/update', [InquiryController::class, 'updateInquiry']);
@@ -32,7 +31,7 @@ Route::get('/supplier', [SupplierController::class, 'getSupplier']);
 Route::put('/supplier/update', [SupplierController::class, 'updateSupplier']);
 Route::delete('/supplier/{supplier_id}', [SupplierController::class, 'deleteSupplier']);
 
-//Materials
+//Mmaterials
 Route::post('/material', [MaterialController::class, 'createMaterial']);
 Route::get('/material/{supplier_id}', [MaterialController::class, 'getMaterials']);
 Route::put('/material/update', [MaterialController::class, 'updateMaterial']);
