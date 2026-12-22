@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\ContractController;
 use App\Http\Controllers\EstimateController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
@@ -65,6 +66,12 @@ Route::post('/quotation', [QuotationController::class, 'createQuotation']);
 Route::get('/quotation/{project_id}', [QuotationController::class, 'getQuotations']);
 Route::put('/quotation/update', [QuotationController::class, 'updateQuotation']);
 Route::delete('/quotation/{quotation_id}', [QuotationController::class, 'deleteQuotation']);
+
+//contrata
+Route::post('/contract', [ContractController::class, 'createContract']);
+Route::get('/contract/{quotation_id}', [ContractController::class, 'getContract']);
+Route::put('/contract/update', [ContractController::class, 'updateContract']);
+Route::delete('/contract/{contract_id}', [ContractController::class, 'deleteContract']);
 
 
 

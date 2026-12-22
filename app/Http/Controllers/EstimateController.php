@@ -22,10 +22,10 @@ class EstimateController extends Controller
             $estimate = Estimate::create($validated);
 
             return response()->json([
-                'status' => 201,
+                'status' => 200,
                 'message' => 'Estimate created successfully.',
                 'data' => $estimate
-            ], 201);
+            ], 200);
 
         } catch (\Throwable $e) {
             return response()->json([
