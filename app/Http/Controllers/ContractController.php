@@ -68,7 +68,7 @@ class ContractController extends Controller
 
 
     try{
-        $contract = Contract::findOrFail($quotation_id)->get();
+        $contract = Contract::where('quotation_id',$quotation_id)->get();
 
      return response()->json([
                 'status' => 200,

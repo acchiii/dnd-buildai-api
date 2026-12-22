@@ -33,6 +33,8 @@ class MaterialController extends Controller
     public function createMaterial(Request $request)
     {
         //
+
+    try{
         $validated = $request->validate([
             'supplier_id' => 'required|numeric',
             'material_name' => [
@@ -69,6 +71,14 @@ class MaterialController extends Controller
             'message'=> 'Material added.',
             'data'=> $material
         ]);
+
+         } catch (Throwable $err){
+             return response()->json([
+        'status' => 404,
+        'message' =>$err->getMessage(), 
+        'data' => []
+         ]);
+        }
 
     }
 

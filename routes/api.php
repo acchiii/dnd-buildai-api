@@ -7,6 +7,7 @@ use App\Http\Controllers\ContractController;
 use App\Http\Controllers\EstimateController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\ProgressLogController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ScheduleController;
@@ -80,6 +81,11 @@ Route::get('/schedule/{project_id}', [ScheduleController::class, 'getSchedule'])
 Route::put('/schedule/update', [ScheduleController::class, 'updateSchedule']);
 Route::delete('/schedule/{schedule_id}', [ScheduleController::class, 'deleteSchedule']);
 
+// Sched
+Route::post('/progress', [ProgressLogController::class, 'createProgress']);
+Route::get('/progress/{project_id}', [ProgressLogController::class, 'getProgress']);
+Route::put('/progress/update', [ProgressLogController::class, 'updateProgress']);
+Route::delete('/progress/{progress_id}', [ProgressLogController::class, 'deleteProgress']);
 
 
 
