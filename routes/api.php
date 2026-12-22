@@ -9,6 +9,7 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SupplierController;
 use App\Models\Quotation;
 
@@ -72,6 +73,12 @@ Route::post('/contract', [ContractController::class, 'createContract']);
 Route::get('/contract/{quotation_id}', [ContractController::class, 'getContract']);
 Route::put('/contract/update', [ContractController::class, 'updateContract']);
 Route::delete('/contract/{contract_id}', [ContractController::class, 'deleteContract']);
+
+// Sched
+Route::post('/schedule', [ScheduleController::class, 'createSchedule']);
+Route::get('/schedule/{project_id}', [ScheduleController::class, 'getSchedule']);
+Route::put('/schedule/update', [ScheduleController::class, 'updateSchedule']);
+Route::delete('/schedule/{schedule_id}', [ScheduleController::class, 'deleteSchedule']);
 
 
 
