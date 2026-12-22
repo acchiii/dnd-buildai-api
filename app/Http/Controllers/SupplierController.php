@@ -31,7 +31,7 @@ class SupplierController extends Controller
                 'string',
                 Rule::unique('suppliers', 'supplier_name')
             ],
-            'contact_number' => 'required|string',
+            'contact_number' => 'required|string|max:15',
             'address' => 'required|string|max:150',
 
             ['supplier_name.unique' => 'Supplier Already Exist!']
@@ -88,6 +88,26 @@ class SupplierController extends Controller
    
     public function deleteSupplier( $supplier_id)
     {
+
+    try{
+
+    $supplier = Supplier::findOrFail($supplier_id);
+
+    $supplier->delete();
+
+     return response()->json([
+            'status'=> 200,
+            'message' => 'Supplier deleted.',
+            'data' => $supplier
+        ]);
+        
+        }catch(Throwable $err){
+             return response()->json([
+            'status'=> 404,
+            'message' => $err->getMessage(),
+            'data' => ['Err']
+        ]);
+        }
         
     }
 }

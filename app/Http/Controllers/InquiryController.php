@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Estimate;
 use App\Models\Inquiry;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class InquiryController extends Controller
@@ -24,19 +25,21 @@ public function getInquiry($user_id){
 
     try{
         $validated = $request->validate([
-            // 'user_id' => '',
+            'user_id' => 'required|numeric|exists:users,user_id',
             'project_type' => 'required|string|max:100',
             'description' => 'nullable|string',
             'preferred_location' => 'required|string|max:100',
             'room_photo_path' => 'required|string|max:255',
-            'status' => 'sometimes|string',
+            'status' => ['required','string', Rule::in(['Pending',
+                'Approved',
+                'Declined'])],
             'room_height' => 'nullable|numeric|min:0|max:999.99',
             'room_width' => 'nullable|numeric|min:0|max:999.99',
             // 'room_width' => '',
         ]);
 
         $inquiry = Inquiry::create([
-            'user_id' => $request->user_id,
+            'user_id' => $validated['user_id'],
             'project_type' => $validated['project_type'],
             'description' => $validated['description'],
             'preferred_location' => $validated['preferred_location'],

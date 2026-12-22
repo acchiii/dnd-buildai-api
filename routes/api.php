@@ -7,7 +7,9 @@ use App\Http\Controllers\EstimateController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SupplierController;
+use App\Models\Quotation;
 
 Route::get('/', function(){
     return view('api');
@@ -57,6 +59,12 @@ Route::post('/project', [ProjectController::class, 'createProject']);
 Route::get('/project/{user_id}', [ProjectController::class, 'getProjects']);
 Route::put('/project/update', [ProjectController::class, 'updateProject']);
 Route::delete('/project/{project_id}', [ProjectController::class, 'deleteProject']);
+
+//Quotations
+Route::post('/quotation', [QuotationController::class, 'createQuotation']);
+Route::get('/quotation/{project_id}', [QuotationController::class, 'getQuotations']);
+Route::put('/quotation/update', [QuotationController::class, 'updateQuotation']);
+Route::delete('/quotation/{quotation_id}', [QuotationController::class, 'deleteQuotation']);
 
 
 

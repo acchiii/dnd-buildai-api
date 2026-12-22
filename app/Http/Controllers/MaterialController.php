@@ -45,7 +45,9 @@ class MaterialController extends Controller
             'specification' => 'nullable|string',
             'unit' => 'required|string|max:20',
             'unit_price' => 'required|numeric|decimal:10,2|min:0|max:99999999.99',
-            'availability' => 'required|string',
+            'availability' => ['required','string', Rule::in(['Available', 
+                'Limited', 
+                'Unavailable'])],
             [
                 'material_name.unique' => 'The material already exist in selected supplier.'
             ]

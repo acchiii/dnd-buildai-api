@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class AuthController extends Controller
 {
@@ -15,6 +16,8 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
+
+    try{
         $validated = $request->validate([
             'first_name' => 'required|string|max:50',
             'last_name' => 'required|string|max:50',
@@ -41,11 +44,23 @@ class AuthController extends Controller
             'data' => $user,
             'token' => $token,
         ], 201);
+
+    } catch(Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => $user,
+            'token' => null,
+        ], 404);
+    }
     }
 
     // LOGIN
     public function login(Request $request)
     {
+
+    try{
+
         $validated = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
@@ -70,16 +85,35 @@ class AuthController extends Controller
             'data' => $user,
             'token' => $token,
         ]);
+
+        } catch(Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => $user,
+            'token' => null,
+        ], 404);
+    }
     }
 
     // LOGOUT
     public function logout(Request $request)
     {
+        try{
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
             'message' => 'Logout successful.',
         ]);
+
+        } catch(Throwable $err){
+        return response()->json([
+            'status' => 404,
+            'message' => $err->getMessage(),
+            'data' => [],
+            'token' => null,
+        ], 404);
+    }
     }
 
     // GET AUTHENTICATED USER

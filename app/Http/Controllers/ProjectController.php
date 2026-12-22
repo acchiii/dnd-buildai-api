@@ -12,6 +12,8 @@ class ProjectController extends Controller
   
     public function getProjects($user_id){
 
+    try{
+
     $projects = Project::where('user_id', $user_id)->get();
 
     return response()->json([
@@ -19,6 +21,14 @@ class ProjectController extends Controller
         'message' => $projects->isNotEmpty() ? 'OK':'Empty', 
         'data' => $projects
     ]);
+
+    }catch(Throwable $err){
+        return response()->json([
+        'status' => 404,
+        'message' =>$err->getMessage(), 
+        'data' => []
+    ]);
+    }
     }
 
     
@@ -30,7 +40,10 @@ public function createProject(Request $request)
             'inquiry_id' => 'required|exists:inquiries,inquiry_id',
             'details' => 'required|string',
             'visualization_path' => 'required|string',
-            'project_status' => 'required|string',
+            'project_status' => ['required','string', Rule::in(['Ongoing',
+                'Completed',
+                'Cancelled',
+                ])],
             'date_started' => 'nullable|date'
         ]);
 
