@@ -424,6 +424,7 @@
                                 <span class="auth-badge">Public</span>
                             </div>
                             <div class="route-note">Create a client account.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "first_name": "Juan",
   "last_name": "Dela Cruz",
@@ -432,6 +433,21 @@
   "password_confirmation": "Password123!",
   "contact_number": "09171234589",
   "role": "client"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Registration successful.",
+  "data": {
+    "user_id": 1,
+    "first_name": "Juan",
+    "last_name": "Dela Cruz",
+    "email": "juan@example.com",
+    "role": "client",
+    "contact_number": "09171234589",
+    "date_created": "2025-01-15T00:00:00.000000Z"
+  },
+  "token": "1|dndbuildaiapp_exampleTokenValue"
 }</code></pre>
                         </article>
 
@@ -442,9 +458,25 @@
                                 <span class="auth-badge">Public</span>
                             </div>
                             <div class="route-note">Authenticate and receive a token.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "email": "juan@example.com",
   "password": "Password123!"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Login successful.",
+  "data": {
+    "user_id": 1,
+    "first_name": "Juan",
+    "last_name": "Dela Cruz",
+    "email": "juan@example.com",
+    "role": "client",
+    "contact_number": "09171234589",
+    "date_created": "2025-01-15T00:00:00.000000Z"
+  },
+  "token": "2|dndbuildaiapp_exampleTokenValue"
 }</code></pre>
                         </article>
 
@@ -455,6 +487,10 @@
                                 <span class="auth-badge">Protected</span>
                             </div>
                             <div class="route-note">Revoke the current token. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "message": "Logout successful."
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -464,6 +500,18 @@
                                 <span class="auth-badge">Protected</span>
                             </div>
                             <div class="route-note">Get the authenticated user. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "user": {
+    "user_id": 1,
+    "first_name": "Juan",
+    "last_name": "Dela Cruz",
+    "email": "juan@example.com",
+    "role": "client",
+    "contact_number": "09171234589",
+    "date_created": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
                     </div>
                 </div>
@@ -477,6 +525,7 @@
                                 <span class="route-path">/api/inquiry</span>
                             </div>
                             <div class="route-note">Create an inquiry.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "user_id": 1,
   "project_type": "Kitchen Renovation",
@@ -487,6 +536,23 @@
   "room_height": 2.80,
   "room_width": 4.50
 }</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Inquiry Submitted",
+  "data": {
+    "inquiry_id": 1,
+    "user_id": 1,
+    "project_type": "Kitchen Renovation",
+    "description": "Need full kitchen remodel with cabinets and tiles.",
+    "preferred_location": "Cebu City",
+    "room_photo_path": "/storage/inquiries/kitchen-1.jpg",
+    "status": "Pending",
+    "room_height": "2.80",
+    "room_width": "4.50",
+    "date_submitted": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -495,6 +561,25 @@
                                 <span class="route-path">/api/inquiry/{user_id}</span>
                             </div>
                             <div class="route-note">Get inquiries by user. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": [
+    {
+      "inquiry_id": 1,
+      "user_id": 1,
+      "project_type": "Kitchen Renovation",
+      "description": "Need full kitchen remodel with cabinets and tiles.",
+      "preferred_location": "Cebu City",
+      "room_photo_path": "/storage/inquiries/kitchen-1.jpg",
+      "status": "Pending",
+      "room_height": "2.80",
+      "room_width": "4.50",
+      "date_submitted": "2025-01-15T00:00:00.000000Z"
+    }
+  ]
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -503,6 +588,7 @@
                                 <span class="route-path">/api/inquiry/update</span>
                             </div>
                             <div class="route-note">Update an inquiry.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "project_type": "Kitchen Renovation",
   "description": "Updated scope: include island counter.",
@@ -512,6 +598,23 @@
   "room_height": 2.80,
   "room_width": 4.75
 }</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 404,
+  "message": "Inquiry updated.",
+  "data": {
+    "inquiry_id": 1,
+    "user_id": 1,
+    "project_type": "Kitchen Renovation",
+    "description": "Updated scope: include island counter.",
+    "preferred_location": "Mandaue City",
+    "room_photo_path": "/storage/inquiries/kitchen-1-updated.jpg",
+    "status": "Approved",
+    "room_height": "2.80",
+    "room_width": "4.75",
+    "date_submitted": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -520,6 +623,23 @@
                                 <span class="route-path">/api/inquiry/{inquiry_id}</span>
                             </div>
                             <div class="route-note">Delete an inquiry. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Inquiry with ID: 1 is deleted.",
+  "data": {
+    "inquiry_id": 1,
+    "user_id": 1,
+    "project_type": "Kitchen Renovation",
+    "description": "Updated scope: include island counter.",
+    "preferred_location": "Mandaue City",
+    "room_photo_path": "/storage/inquiries/kitchen-1-updated.jpg",
+    "status": "Approved",
+    "room_height": "2.80",
+    "room_width": "4.75",
+    "date_submitted": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
                     </div>
                 </div>
@@ -533,10 +653,23 @@
                                 <span class="route-path">/api/supplier</span>
                             </div>
                             <div class="route-note">Create a supplier.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "supplier_name": "ABC Hardware Supply",
   "contact_number": "09181112222",
   "address": "123 National Highway, Cebu City"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Supplier added.",
+  "data": {
+    "supplier_id": 1,
+    "supplier_name": "ABC Hardware Supply",
+    "contact_number": "09181112222",
+    "address": "123 National Highway, Cebu City",
+    "date_added": "2025-01-15T00:00:00.000000Z"
+  }
 }</code></pre>
                         </article>
 
@@ -546,6 +679,20 @@
                                 <span class="route-path">/api/supplier</span>
                             </div>
                             <div class="route-note">Get suppliers. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": [
+    {
+      "supplier_id": 1,
+      "supplier_name": "ABC Hardware Supply",
+      "contact_number": "09181112222",
+      "address": "123 National Highway, Cebu City",
+      "date_added": "2025-01-15T00:00:00.000000Z"
+    }
+  ]
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -554,10 +701,23 @@
                                 <span class="route-path">/api/supplier/update</span>
                             </div>
                             <div class="route-note">Update a supplier.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "supplier_name": "ABC Hardware Supply",
   "contact_number": "09181113333",
   "address": "789 National Highway, Cebu City"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Supplier info updated.",
+  "data": {
+    "supplier_id": 1,
+    "supplier_name": "ABC Hardware Supply",
+    "contact_number": "09181113333",
+    "address": "789 National Highway, Cebu City",
+    "date_added": "2025-01-15T00:00:00.000000Z"
+  }
 }</code></pre>
                         </article>
 
@@ -567,6 +727,18 @@
                                 <span class="route-path">/api/supplier/{supplier_id}</span>
                             </div>
                             <div class="route-note">Delete a supplier. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Supplier deleted.",
+  "data": {
+    "supplier_id": 1,
+    "supplier_name": "ABC Hardware Supply",
+    "contact_number": "09181113333",
+    "address": "789 National Highway, Cebu City",
+    "date_added": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
                     </div>
                 </div>
@@ -580,6 +752,7 @@
                                 <span class="route-path">/api/material</span>
                             </div>
                             <div class="route-note">Create a material.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "supplier_id": 1,
   "material_name": "Portland Cement 40kg",
@@ -590,6 +763,23 @@
   "unit_price": 250.50,
   "availability": "Available"
 }</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Material added.",
+  "data": {
+    "material_id": 1,
+    "supplier_id": 1,
+    "material_name": "Portland Cement 40kg",
+    "category": "Cement",
+    "description": "Type I Portland cement",
+    "specification": "40kg bag",
+    "unit": "bag",
+    "unit_price": "250.50",
+    "availability": "Available",
+    "date_updated": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -598,6 +788,25 @@
                                 <span class="route-path">/api/material/{supplier_id}</span>
                             </div>
                             <div class="route-note">Get materials by supplier. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": [
+    {
+      "material_id": 1,
+      "supplier_id": 1,
+      "material_name": "Portland Cement 40kg",
+      "category": "Cement",
+      "description": "Type I Portland cement",
+      "specification": "40kg bag",
+      "unit": "bag",
+      "unit_price": "250.50",
+      "availability": "Available",
+      "date_updated": "2025-01-15T00:00:00.000000Z"
+    }
+  ]
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -606,6 +815,7 @@
                                 <span class="route-path">/api/material/update</span>
                             </div>
                             <div class="route-note">Update a material.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "supplier_id": 1,
   "material_name": "Portland Cement 40kg",
@@ -616,6 +826,23 @@
   "unit_price": 275.00,
   "availability": "Limited"
 }</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 404,
+  "message": "Material updated.",
+  "data": {
+    "material_id": 1,
+    "supplier_id": 1,
+    "material_name": "Portland Cement 40kg",
+    "category": "Cement",
+    "description": "Updated specification",
+    "specification": "40kg bag",
+    "unit": "bag",
+    "unit_price": "275.00",
+    "availability": "Limited",
+    "date_updated": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -624,6 +851,23 @@
                                 <span class="route-path">/api/material/{material_id}</span>
                             </div>
                             <div class="route-note">Delete a material. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Material added.",
+  "data": {
+    "material_id": 1,
+    "supplier_id": 1,
+    "material_name": "Portland Cement 40kg",
+    "category": "Cement",
+    "description": "Updated specification",
+    "specification": "40kg bag",
+    "unit": "bag",
+    "unit_price": "275.00",
+    "availability": "Limited",
+    "date_updated": "2025-01-15T00:00:00.000000Z"
+  }
+}</code></pre>
                         </article>
                     </div>
                 </div>
@@ -637,10 +881,23 @@
                                 <span class="route-path">/api/estimate</span>
                             </div>
                             <div class="route-note">Create an estimate.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "project_id": 1,
   "materials_list": "[{\"material_id\":1,\"name\":\"Portland Cement 40kg\",\"qty\":20,\"unit_price\":250.5}]",
   "estimated_cost": 5250.00
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate created successfully.",
+  "data": {
+    "estimate_id": 1,
+    "project_id": 1,
+    "materials_list": "[{\"material_id\":1,\"name\":\"Portland Cement 40kg\",\"qty\":20,\"unit_price\":250.5}]",
+    "estimated_cost": "5250.00",
+    "date_generated": "2025-01-16T00:00:00.000000Z"
+  }
 }</code></pre>
                         </article>
 
@@ -650,6 +907,20 @@
                                 <span class="route-path">/api/estimate/{project_id}</span>
                             </div>
                             <div class="route-note">Get estimates by project. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimates retrieved successfully.",
+  "data": [
+    {
+      "estimate_id": 1,
+      "project_id": 1,
+      "materials_list": "[{\"material_id\":1,\"name\":\"Portland Cement 40kg\",\"qty\":20,\"unit_price\":250.5}]",
+      "estimated_cost": "5250.00",
+      "date_generated": "2025-01-16T00:00:00.000000Z"
+    }
+  ]
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -658,9 +929,22 @@
                                 <span class="route-path">/api/estimate/update</span>
                             </div>
                             <div class="route-note">Update an estimate.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "materials_list": "[{\"material_id\":1,\"name\":\"Portland Cement 40kg\",\"qty\":25,\"unit_price\":275.0}]",
   "estimated_cost": 5750.00
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate updated successfully.",
+  "data": {
+    "estimate_id": 1,
+    "project_id": 1,
+    "materials_list": "[{\"material_id\":1,\"name\":\"Portland Cement 40kg\",\"qty\":25,\"unit_price\":275.0}]",
+    "estimated_cost": "5750.00",
+    "date_generated": "2025-01-16T00:00:00.000000Z"
+  }
 }</code></pre>
                         </article>
 
@@ -670,6 +954,11 @@
                                 <span class="route-path">/api/estimate/{estimate_id}</span>
                             </div>
                             <div class="route-note">Delete an estimate. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate deleted successfully."
+}</code></pre>
                         </article>
                     </div>
                 </div>
@@ -683,12 +972,26 @@
                                 <span class="route-path">/api/project</span>
                             </div>
                             <div class="route-note">Create a project.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "inquiry_id": 1,
   "details": "Kitchen renovation project approved from inquiry one.",
   "visualization_path": "/storage/projects/kitchen-viz.png",
   "project_status": "Ongoing",
   "date_started": "2025-01-15"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Project created successfully.",
+  "data": {
+    "project_id": 1,
+    "inquiry_id": 1,
+    "details": "Kitchen renovation project approved from inquiry one.",
+    "visualization_path": "/storage/projects/kitchen-viz.png",
+    "project_status": "Ongoing",
+    "date_started": "2025-01-15"
+  }
 }</code></pre>
                         </article>
 
@@ -698,6 +1001,21 @@
                                 <span class="route-path">/api/project/{user_id}</span>
                             </div>
                             <div class="route-note">Get projects by user. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": [
+    {
+      "project_id": 1,
+      "inquiry_id": 1,
+      "details": "Kitchen renovation project approved from inquiry one.",
+      "visualization_path": "/storage/projects/kitchen-viz.png",
+      "project_status": "Ongoing",
+      "date_started": "2025-01-15"
+    }
+  ]
+}</code></pre>
                         </article>
 
                         <article class="route-item">
@@ -706,11 +1024,25 @@
                                 <span class="route-path">/api/project/update</span>
                             </div>
                             <div class="route-note">Update a project.</div>
+                            <div class="route-note">Request body:</div>
                             <pre class="sample"><code>{
   "details": "Kitchen renovation project - phase two.",
   "visualization_path": "/storage/projects/kitchen-viz-v2.png",
   "project_status": "Completed",
   "date_started": "2025-01-15"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Project info updated.",
+  "data": {
+    "project_id": 1,
+    "inquiry_id": 1,
+    "details": "Kitchen renovation project - phase two.",
+    "visualization_path": "/storage/projects/kitchen-viz-v2.png",
+    "project_status": "Completed",
+    "date_started": "2025-01-15"
+  }
 }</code></pre>
                         </article>
 
@@ -720,6 +1052,19 @@
                                 <span class="route-path">/api/project/{project_id}</span>
                             </div>
                             <div class="route-note">Delete a project. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Supplier deleted.",
+  "data": {
+    "project_id": 1,
+    "inquiry_id": 1,
+    "details": "Kitchen renovation project - phase two.",
+    "visualization_path": "/storage/projects/kitchen-viz-v2.png",
+    "project_status": "Completed",
+    "date_started": "2025-01-15"
+  }
+}</code></pre>
                         </article>
                     </div>
                 </div>
