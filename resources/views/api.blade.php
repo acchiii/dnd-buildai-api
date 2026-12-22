@@ -723,6 +723,418 @@
                         </article>
                     </div>
                 </div>
+
+                <div class="docs-group">
+                    <h2>Quotations</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/quotation</span>
+                            </div>
+                            <div class="route-note">Create a quotation.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "project_id": 1,
+  "quotation_number": "QT-2025-001",
+  "estimate_id": 1,
+  "labor_cost": 15000.00,
+  "material_cost": 5250.00,
+  "other_charges": "500.00",
+  "total_amount": 20750.00,
+  "status": "Pending"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Quotation created.",
+  "data": []
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/quotation/{project_id}</span>
+                            </div>
+                            <div class="route-note">Get quotations by project. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": [
+    {
+      "quotation_id": 1,
+      "project_id": 1,
+      "quotation_number": "QT-2025-001",
+      "estimate_id": 1,
+      "labor_cost": "15000.00",
+      "material_cost": "5250.00",
+      "other_charges": "500.00",
+      "total_amount": "20750.00",
+      "status": "Pending",
+      "date_issued": "2025-01-16"
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/quotation/update</span>
+                            </div>
+                            <div class="route-note">Update a quotation.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "project_id": 1,
+  "quotation_number": "QT-2025-001",
+  "estimate_id": 1,
+  "labor_cost": 16000.00,
+  "material_cost": 5750.00,
+  "other_charges": "500.00",
+  "total_amount": 22250.00,
+  "status": "Accepted"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": {
+    "quotation_id": 1,
+    "project_id": 1,
+    "quotation_number": "QT-2025-001",
+    "estimate_id": 1,
+    "labor_cost": "16000.00",
+    "material_cost": "5750.00",
+    "other_charges": "500.00",
+    "total_amount": "22250.00",
+    "status": "Accepted",
+    "date_issued": "2025-01-16"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/quotation/{quotation_id}</span>
+                            </div>
+                            <div class="route-note">Delete a quotation. No request body. No response body on success.</div>
+                            <div class="route-note">Sample error response:</div>
+                            <pre class="sample"><code>{
+  "status": 404,
+  "message": "Record not found.",
+  "data": []
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Contracts</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/contract</span>
+                            </div>
+                            <div class="route-note">Create a contract.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "quotation_id": 1,
+  "contract_terms": "Full kitchen renovation per approved quotation, 60-day completion.",
+  "contract_status": "Draft",
+  "date_signed": "2025-01-20"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Contract created successfully.",
+  "data": {
+    "contract_id": 1,
+    "quotation_id": 1,
+    "contract_terms": "Full kitchen renovation per approved quotation, 60-day completion.",
+    "contract_status": "Draft",
+    "date_signed": "2025-01-20"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/contract/{quotation_id}</span>
+                            </div>
+                            <div class="route-note">Get contracts by quotation. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate created successfully.",
+  "data": [
+    {
+      "contract_id": 1,
+      "quotation_id": 1,
+      "contract_terms": "Full kitchen renovation per approved quotation, 60-day completion.",
+      "contract_status": "Draft",
+      "date_signed": "2025-01-20"
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/contract/update</span>
+                            </div>
+                            <div class="route-note">Update a contract.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "quotation_id": 1,
+  "contract_terms": "Full kitchen renovation per revised quotation, 75-day completion.",
+  "contract_status": "Active",
+  "date_signed": "2025-01-22"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate created successfully.",
+  "data": {
+    "contract_id": 1,
+    "quotation_id": 1,
+    "contract_terms": "Full kitchen renovation per revised quotation, 75-day completion.",
+    "contract_status": "Active",
+    "date_signed": "2025-01-22"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/contract/{contract_id}</span>
+                            </div>
+                            <div class="route-note">Delete a contract. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Estimate created successfully.",
+  "data": {
+    "contract_id": 1,
+    "quotation_id": 1,
+    "contract_terms": "Full kitchen renovation per revised quotation, 75-day completion.",
+    "contract_status": "Active",
+    "date_signed": "2025-01-22"
+  }
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Schedules</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/schedule</span>
+                            </div>
+                            <div class="route-note">Create a schedule.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "project_id": 1,
+  "milestone": "Cabinet installation",
+  "start_date": "2025-02-01",
+  "end_date": "2025-02-10"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Schedule added.",
+  "data": {
+    "schedule_id": 1,
+    "project_id": 1,
+    "milestone": "Cabinet installation",
+    "start_date": "2025-02-01",
+    "end_date": "2025-02-10"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/schedule/{project_id}</span>
+                            </div>
+                            <div class="route-note">Get schedules by project. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Schedule retrieved.",
+  "data": [
+    {
+      "schedule_id": 1,
+      "project_id": 1,
+      "milestone": "Cabinet installation",
+      "start_date": "2025-02-01",
+      "end_date": "2025-02-10"
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/schedule/update</span>
+                            </div>
+                            <div class="route-note">Update a schedule.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "milestone": "Cabinet and tile installation",
+  "start_date": "2025-02-01",
+  "end_date": "2025-02-15"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Schedule updated.",
+  "data": {
+    "schedule_id": 1,
+    "project_id": 1,
+    "milestone": "Cabinet and tile installation",
+    "start_date": "2025-02-01",
+    "end_date": "2025-02-15"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/schedule/{schedule_id}</span>
+                            </div>
+                            <div class="route-note">Delete a schedule. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Schedule deleted.",
+  "data": {
+    "schedule_id": 1,
+    "project_id": 1,
+    "milestone": "Cabinet and tile installation",
+    "start_date": "2025-02-01",
+    "end_date": "2025-02-15"
+  }
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Progress Logs</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/progress</span>
+                            </div>
+                            <div class="route-note">Create a progress log.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "project_id": 1,
+  "progress_notes": "Cabinet frames installed and leveled.",
+  "percent_complete": 45,
+  "photo_path": "/storage/progress/kitchen-45.jpg"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Log created.",
+  "data": {
+    "log_id": 1,
+    "project_id": 1,
+    "progress_notes": "Cabinet frames installed and leveled.",
+    "percent_complete": 45,
+    "photo_path": "/storage/progress/kitchen-45.jpg",
+    "date_logged": "2025-02-05"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/progress/{project_id}</span>
+                            </div>
+                            <div class="route-note">Get progress logs by project. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Progress retrieved.",
+  "data": [
+    {
+      "log_id": 1,
+      "project_id": 1,
+      "progress_notes": "Cabinet frames installed and leveled.",
+      "percent_complete": 45,
+      "photo_path": "/storage/progress/kitchen-45.jpg",
+      "date_logged": "2025-02-05"
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/progress/update</span>
+                            </div>
+                            <div class="route-note">Update a progress log.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "progress_notes": "Tiles laid and grouted; countertop pending.",
+  "percent_complete": 70,
+  "photo_path": "/storage/progress/kitchen-70.jpg"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Log updated.",
+  "data": {
+    "log_id": 1,
+    "project_id": 1,
+    "progress_notes": "Tiles laid and grouted; countertop pending.",
+    "percent_complete": 70,
+    "photo_path": "/storage/progress/kitchen-70.jpg",
+    "date_logged": "2025-02-05"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/progress/{progress_id}</span>
+                            </div>
+                            <div class="route-note">Delete a progress log. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Progress deleted.",
+  "data": {
+    "log_id": 1,
+    "project_id": 1,
+    "progress_notes": "Tiles laid and grouted; countertop pending.",
+    "percent_complete": 70,
+    "photo_path": "/storage/progress/kitchen-70.jpg",
+    "date_logged": "2025-02-05"
+  }
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
             </div>
 
         </main>
