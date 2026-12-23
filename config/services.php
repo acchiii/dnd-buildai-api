@@ -14,6 +14,12 @@ return [
     |
     */
 
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'image_model' => env('GEMINI_IMAGE_MODEL'),
+        'text_model' => env('GEMINI_TEXT_MODEL')
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
