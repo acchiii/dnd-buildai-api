@@ -25,7 +25,9 @@ class ImageController extends Controller
        return response()->json([
             'status'=> 200,
             'message'=> 'Image saved to path ' . $path,
-            'data'=> []
+            'data'=> [
+                'path' => $path
+            ]
 
         ]);
   } catch (Throwable $err){
