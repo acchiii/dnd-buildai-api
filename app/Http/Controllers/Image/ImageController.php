@@ -96,27 +96,12 @@ class ImageController extends Controller
         'data' => []
          ]);
     }
-   $data = Storage::disk('local')->get($path);
+   
 
 
 
-     return response()->json([
-            'status'=> 200,
-            'message'=> 'Image in path: ' . $path . ' is deleted.',
-            'data'=> [
-                'data' => ''
-                // 'data' => $data
-            ]
-
-        ]);
-    //  return response()->json([
-    //         'status'=> 200,
-    //         'message'=> 'Image in path: ' . $path . ' is deleted.',
-    //         'data'=> [
-    //             'data' => $data
-    //         ]
-
-    //     ]);
+     return Storage::response($path);
+         
   } catch (Throwable $err){
     return response()->json([
         'status' => 404,
@@ -145,10 +130,10 @@ try{
         'data' => []
          ]);
     }
-   
+
     $imageBytes = Storage::disk('local')->get($path);
 
-// $mimeType = Storage::disk('local')->mimeType($imagePath);
+$file = Storage::disk('local');
 
 $data = base64_encode($imageBytes);
 
@@ -158,7 +143,8 @@ $data = base64_encode($imageBytes);
             'status'=> 200,
             'message'=> 'OK',
             'data'=> [
-                'base64' => $data
+                'base64' => $data,
+                'mime_type' => mime_content_type(storage_path('app/private/' . $path))
             ]
 
         ]);
