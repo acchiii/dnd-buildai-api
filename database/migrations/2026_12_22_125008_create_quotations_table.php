@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('quotations', function (Blueprint $table) {
             $table->id('quotation_id');
             $table->foreignId('project_id')->constrained('projects', 'project_id')->cascadeOnDelete();
-            $table->string('quotation_number');
+            $table->string('quotation_number')->unique();
             $table->foreignId('estimate_id')->constrained('estimates', 'estimate_id')->cascadeOnDelete();
             $table->decimal('labor_cost');
             $table->decimal('material_cost'); //Estimated material cost carried over from the estimate

@@ -13,6 +13,7 @@ class Project extends Model
 
     protected $fillable = [
         'inquiry_id',
+        'user_id',
         'details',
         'visualization_path',
         'project_status',

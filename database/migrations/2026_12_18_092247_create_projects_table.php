@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('projects', function (Blueprint $table) {
             $table->id('project_id');
             $table->foreignId('inquiry_id')->constrained('inquiries','inquiry_id')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users','user_id')->cascadeOnDelete();
             $table->text('details');
             $table->string('visualization_path');
             $table->enum('project_status', 

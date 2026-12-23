@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\AI\Image360Controller;
 use App\Http\Controllers\Image\ImageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
@@ -98,12 +99,14 @@ Route::get('/feedback/{user_id}', [FeedbackController::class, 'getFeedbacks']);
 Route::put('/feedback/update', [FeedbackController::class, 'updateFeedback']);
 Route::delete('/feedback/{feedback_id}', [FeedbackController::class, 'deleteFeedback']);
 
-//upload sa image
+// image
 Route::post('/image', [ImageController::class, 'storeImage']);
 Route::get('/image/base64', [ImageController::class, 'base64Image']);
 Route::get('/image/load', [ImageController::class, 'loadImage']);
 Route::delete('/image/delete', [ImageController::class, 'deleteImage']);
 
+// generate 360 image  
+Route::post('/ai/generate', [Image360Controller::class, 'generateImage']);
 
 // Public routes
 Route::post('/register', [AuthController::class, 'register']);

@@ -15,7 +15,6 @@ class Notification extends Model
         'notification_title',
         'notification_message',
         'notification_type',
-        'notification_type',
         'is_read',
       ];
 

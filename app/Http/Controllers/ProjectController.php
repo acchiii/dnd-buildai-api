@@ -37,7 +37,8 @@ public function createProject(Request $request)
 {
     try {
         $validated = $request->validate([
-            'inquiry_id' => 'required|exists:inquiries,inquiry_id',
+            'inquiry_id' => 'required|integer|exists:inquiries,inquiry_id',
+            'user_id' => 'required|integer|exists:users,user_id',
             'details' => 'required|string',
             'visualization_path' => 'required|string',
             'project_status' => ['required','string', Rule::in(['Ongoing',
