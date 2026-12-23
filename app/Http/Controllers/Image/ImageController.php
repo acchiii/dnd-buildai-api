@@ -99,18 +99,28 @@ class ImageController extends Controller
    $data = Storage::disk('local')->get($path);
 
 
+
      return response()->json([
             'status'=> 200,
             'message'=> 'Image in path: ' . $path . ' is deleted.',
             'data'=> [
-                'data' => $data
+                'data' => ''
+                // 'data' => $data
             ]
 
         ]);
+    //  return response()->json([
+    //         'status'=> 200,
+    //         'message'=> 'Image in path: ' . $path . ' is deleted.',
+    //         'data'=> [
+    //             'data' => $data
+    //         ]
+
+    //     ]);
   } catch (Throwable $err){
     return response()->json([
         'status' => 404,
-        'message' =>$err->getMessage(), 
+        'message' =>$err->getMessage() . $path, 
         'data' => []
          ]);
         }
