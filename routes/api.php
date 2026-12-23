@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Image\ImageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\ContractController;
@@ -14,7 +15,6 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\SupplierController;
-use App\Models\Quotation;
 
 Route::get('/', function(){
     return view('api');
@@ -28,9 +28,6 @@ Route::get('/health', function () {
 });
 
 
-// Public routes
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
 
 
 // inquiry
@@ -101,7 +98,16 @@ Route::get('/feedback/{user_id}', [FeedbackController::class, 'getFeedbacks']);
 Route::put('/feedback/update', [FeedbackController::class, 'updateFeedback']);
 Route::delete('/feedback/{feedback_id}', [FeedbackController::class, 'deleteFeedback']);
 
+//upload sa image
+Route::post('/image', [ImageController::class, 'storeImage']);
+Route::get('/image/base64', [ImageController::class, 'base64Image']);
+Route::get('/image/load', [ImageController::class, 'loadImage']);
+Route::delete('/image/delete', [ImageController::class, 'deleteImage']);
 
+
+// Public routes
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
