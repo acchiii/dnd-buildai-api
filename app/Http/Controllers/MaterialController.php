@@ -36,7 +36,7 @@ class MaterialController extends Controller
 
     try{
         $validated = $request->validate([
-            'supplier_id' => 'required|numeric',
+            'supplier_id' => 'required|integer',
             'material_name' => [
             'required',
             'string',

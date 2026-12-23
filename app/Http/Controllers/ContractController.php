@@ -15,7 +15,7 @@ class ContractController extends Controller
         try{
 
         $validated = $request->validate([
-            'quotation_id' => 'required|numeric|exists:quotations,quotation_id',
+            'quotation_id' => 'required|integer|exists:quotations,quotation_id',
             'contract_terms'=> 'required|string',
             'contract_status' => ['required', 'string', Rule::in(['Draft', 'Active', 'Completed'])],
             'date_signed' => 'sometimes|date',
@@ -41,7 +41,7 @@ class ContractController extends Controller
         try{
 
         $validated = $request->validate([
-            'quotation_id' => 'required|numeric|exists:quotations,quotation_id',
+            'quotation_id' => 'required|integer|exists:quotations,quotation_id',
             'contract_terms'=> 'required|string',
             'contract_status' => ['required', 'string', Rule::in(['Draft', 'Active', 'Completed'])],
             'date_signed' => 'sometimes|date',

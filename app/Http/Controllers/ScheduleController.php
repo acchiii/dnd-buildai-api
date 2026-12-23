@@ -12,7 +12,7 @@ class ScheduleController extends Controller
         try{
 
         $validated = $request->validate([
-        'project_id' => 'required|numeric|exists:projects,project_id',
+        'project_id' => 'required|integer|exists:projects,project_id',
         'milestone' => 'required|string|max:150',
         'start_date' => 'required|date',
         'end_date' => 'required|date|after_or_equal:start_date',

@@ -13,7 +13,7 @@ public function createProgress(Request $request){
 
 try{
     $validate = $request->validate([
-        'project_id' => 'required|numeric|exists:projects,project_id',
+        'project_id' => 'required|integer|exists:projects,project_id',
         'progress_notes' => 'required|string',
         'percent_complete' => 'required|numeric|min:0|max:100',
         'photo_path' => 'sometimes|string',
@@ -35,7 +35,7 @@ try{
         }
 }
 
-public function updateProgress(Request $request, $project_id){
+public function updateProgress(Request $request, $progress_id){
 
 try{
     $validate = $request->validate([
@@ -45,8 +45,8 @@ try{
         'photo_path' => 'sometimes|string',
     ]);
 
-    $progress = ProgressLog::findOrFail($project_id);
-    $progress->update();
+    $progress = ProgressLog::findOrFail($progress_id);
+    $progress->update($validate);
 
          return response()->json([
             'status'=> 200,

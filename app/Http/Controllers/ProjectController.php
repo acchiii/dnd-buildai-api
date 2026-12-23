@@ -79,7 +79,7 @@ public function createProject(Request $request)
         ]);
 
         $update = Project::findOrFail($project_id);
-        $update->update();
+        $update->update($validated);
         return response()->json([
             'status'=> 200,
             'message' => 'Project info updated.',

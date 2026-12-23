@@ -5,8 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\EstimateController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProgressLogController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuotationController;
@@ -86,6 +88,18 @@ Route::post('/progress', [ProgressLogController::class, 'createProgress']);
 Route::get('/progress/{project_id}', [ProgressLogController::class, 'getProgress']);
 Route::put('/progress/update', [ProgressLogController::class, 'updateProgress']);
 Route::delete('/progress/{progress_id}', [ProgressLogController::class, 'deleteProgress']);
+
+// Notif
+Route::post('/notification', [NotificationController::class, 'createNotification']);
+Route::get('/notification/{user_id}', [NotificationController::class, 'getNotifications']);
+Route::put('/notification/update', [NotificationController::class, 'updateNotification']);
+Route::delete('/notification/{notification_id}', [NotificationController::class, 'deleteNotification']);
+
+// Notif
+Route::post('/feedback', [FeedbackController::class, 'createFeedback']);
+Route::get('/feedback/{user_id}', [FeedbackController::class, 'getFeedbacks']);
+Route::put('/feedback/update', [FeedbackController::class, 'updateFeedback']);
+Route::delete('/feedback/{feedback_id}', [FeedbackController::class, 'deleteFeedback']);
 
 
 

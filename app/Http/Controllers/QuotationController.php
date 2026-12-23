@@ -14,7 +14,7 @@ class QuotationController extends Controller
         try{
 
         $validated = $request->validate([
-            'project_id' => 'required|numeric|min:1|exists:projects,project_id',
+            'project_id' => 'required|integer|min:1|exists:projects,project_id',
             'quotation_number' => 'required|string|max:50|unique:quotations,quotation_number',
 //             'quotation_number' => [
 //     'required',
@@ -23,7 +23,7 @@ class QuotationController extends Controller
 //     Rule::unique('quotations', 'quotation_number')
 //         ->ignore($quotation->quotation_id, 'quotation_id'),
 // ],
-            'estimate_id' => 'required|numeric|min:1|exists:estimates,estimate_id',
+            'estimate_id' => 'required|integer|min:1|exists:estimates,estimate_id',
             'labor_cost' => 'required|numeric|min:0|max:99999999.99|decimal:0,2',
             'material_cost' => 'required|numeric|min:0|max:99999999.99|decimal:0,2',
             'other_charges' => 'required|string',
@@ -71,7 +71,7 @@ class QuotationController extends Controller
         $quotation = Quotation::findOrFail($quotation_id);
 
          $validated = $request->validate([
-            'project_id' => 'required|numeric|min:1|exists:projects,project_id',
+            'project_id' => 'required|integer|min:1|exists:projects,project_id',
             // 'quotation_number' => 'required|string|max:50|unique:quotations,quotation_number',
             'quotation_number' => [
     'required',
@@ -80,7 +80,7 @@ class QuotationController extends Controller
     Rule::unique('quotations', 'quotation_number')
         ->ignore($quotation_id, 'quotation_id'),
 ],
-            'estimate_id' => 'required|numeric|min:1|exists:estimates,estimate_id',
+            'estimate_id' => 'required|integer|min:1|exists:estimates,estimate_id',
             'labor_cost' => 'required|numeric|min:0|max:99999999.99|decimal:0,2',
             'material_cost' => 'required|numeric|min:0|max:99999999.99|decimal:0,2',
             'other_charges' => 'required|string',

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('schedules', function (Blueprint $table) {
             $table->id('schedule_id');
-            $table->foreignId('schedule_id')->constrained('projects', 'project_id')->cascadeOnDelete();
+            $table->foreignId('project_id')->constrained('projects', 'project_id')->cascadeOnDelete();
             $table->string('milestone');
             $table->date('start_date');
             $table->date('end_date');
