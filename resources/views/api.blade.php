@@ -1480,6 +1480,322 @@
                         </article>
                     </div>
                 </div>
+
+                <div class="docs-group">
+                    <h2>System</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/health</span>
+                                <span class="auth-badge">Public</span>
+                            </div>
+                            <div class="route-note">Health check. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": "OK",
+  "message": "DND BuildAI API is running."
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Notifications</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/notification</span>
+                            </div>
+                            <div class="route-note">Create a notification.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "user_id": 1,
+  "project_id": 1,
+  "notification_title": "Quotation Updated",
+  "notification_message": "Your quotation QT-2025-001 was updated.",
+  "notification_type": "quotation update",
+  "is_read": false
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Notification created.",
+  "data": {
+    "notification_id": 1,
+    "user_id": 1,
+    "project_id": 1,
+    "notification_title": "Quotation Updated",
+    "notification_message": "Your quotation QT-2025-001 was updated.",
+    "notification_type": "quotation update",
+    "is_read": false
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/notification/{user_id}</span>
+                            </div>
+                            <div class="route-note">Get notifications by user. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Notification created.",
+  "data": [
+    {
+      "notification_id": 1,
+      "user_id": 1,
+      "project_id": 1,
+      "notification_title": "Quotation Updated",
+      "notification_message": "Your quotation QT-2025-001 was updated.",
+      "notification_type": "quotation update",
+      "is_read": false
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/notification/update</span>
+                            </div>
+                            <div class="route-note">Update a notification.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "user_id": 1,
+  "project_id": 1,
+  "notification_title": "Quotation Updated",
+  "notification_message": "Your quotation QT-2025-001 was accepted.",
+  "notification_type": "quotation update",
+  "is_read": true
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Notification created.",
+  "data": {
+    "notification_id": 1,
+    "user_id": 1,
+    "project_id": 1,
+    "notification_title": "Quotation Updated",
+    "notification_message": "Your quotation QT-2025-001 was accepted.",
+    "notification_type": "quotation update",
+    "is_read": true
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/notification/{notification_id}</span>
+                            </div>
+                            <div class="route-note">Delete a notification. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Notification deleted.",
+  "data": {
+    "notification_id": 1,
+    "user_id": 1,
+    "project_id": 1,
+    "notification_title": "Quotation Updated",
+    "notification_message": "Your quotation QT-2025-001 was accepted.",
+    "notification_type": "quotation update",
+    "is_read": true
+  }
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Feedback</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/feedback</span>
+                            </div>
+                            <div class="route-note">Create feedback.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "inquiry_id": 1,
+  "project_id": 1,
+  "user_id": 1,
+  "quotation_id": 1,
+  "feedback_type": "project",
+  "feedback_message": "Great progress on the renovation."
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Feedback created.",
+  "data": {
+    "feedback_id": 1,
+    "inquiry_id": 1,
+    "project_id": 1,
+    "user_id": 1,
+    "quotation_id": 1,
+    "feedback_type": "project",
+    "feedback_message": "Great progress on the renovation."
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/feedback/{user_id}</span>
+                            </div>
+                            <div class="route-note">Get feedback by user. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Feedback created.",
+  "data": [
+    {
+      "feedback_id": 1,
+      "inquiry_id": 1,
+      "project_id": 1,
+      "user_id": 1,
+      "quotation_id": 1,
+      "feedback_type": "project",
+      "feedback_message": "Great progress on the renovation."
+    }
+  ]
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method put">PUT</span>
+                                <span class="route-path">/api/feedback/update</span>
+                            </div>
+                            <div class="route-note">Update feedback.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "quotation_id": 1,
+  "feedback_type": "project",
+  "feedback_message": "Updated: very satisfied with the result."
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Feedback created.",
+  "data": {
+    "feedback_id": 1,
+    "inquiry_id": 1,
+    "project_id": 1,
+    "user_id": 1,
+    "quotation_id": 1,
+    "feedback_type": "project",
+    "feedback_message": "Updated: very satisfied with the result."
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/feedback/{feedback_id}</span>
+                            </div>
+                            <div class="route-note">Delete feedback. No request body.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Feedback created.",
+  "data": {
+    "feedback_id": 1,
+    "inquiry_id": 1,
+    "project_id": 1,
+    "user_id": 1,
+    "quotation_id": 1,
+    "feedback_type": "project",
+    "feedback_message": "Updated: very satisfied with the result."
+  }
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="docs-group">
+                    <h2>Images</h2>
+                    <div class="route-list">
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method post">POST</span>
+                                <span class="route-path">/api/image</span>
+                            </div>
+                            <div class="route-note">Upload an image (multipart/form-data).</div>
+                            <div class="route-note">Request body (form fields):</div>
+                            <pre class="sample"><code>path: "inquiries"        (string, required)
+user_id: 1               (integer, required)
+image: &lt;file&gt;            (jpg|jpeg|png|webp, max 10MB)</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Image saved to path inquiries/1/abc123.jpg",
+  "data": {
+    "path": "inquiries/1/abc123.jpg"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/image/base64?path={path}</span>
+                            </div>
+                            <div class="route-note">Get an image as base64. Pass <code>path</code> as query param.</div>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "OK",
+  "data": {
+    "base64": "/9j/4AAQSkZJRgABAQ...",
+    "mime_type": "image/jpeg"
+  }
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method get">GET</span>
+                                <span class="route-path">/api/image/load?path={path}</span>
+                            </div>
+                            <div class="route-note">Stream an image file. Pass <code>path</code> as query param. Returns the binary image on success (not JSON).</div>
+                            <div class="route-note">Sample error response:</div>
+                            <pre class="sample"><code>{
+  "status": 404,
+  "message": "Not exist: inquiries/1/missing.jpg",
+  "data": []
+}</code></pre>
+                        </article>
+
+                        <article class="route-item">
+                            <div class="route-line">
+                                <span class="method delete">DELETE</span>
+                                <span class="route-path">/api/image/delete</span>
+                            </div>
+                            <div class="route-note">Delete an image by path.</div>
+                            <div class="route-note">Request body:</div>
+                            <pre class="sample"><code>{
+  "path": "inquiries/1/abc123.jpg"
+}</code></pre>
+                            <div class="route-note">Sample response:</div>
+                            <pre class="sample"><code>{
+  "status": 200,
+  "message": "Image in path: inquiries/1/abc123.jpg is deleted.",
+  "data": []
+}</code></pre>
+                        </article>
+                    </div>
+                </div>
             </div>
 
         </main>
