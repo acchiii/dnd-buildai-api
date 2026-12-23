@@ -16,10 +16,11 @@ class ImageController extends Controller
 
     $validated = $request->validate([
         'path' => 'required|string',
+        'user_id' => 'required|integer|exists:users,user_id',
         'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:10240'
     ]);
 
-    $path = $validated['image']->store($validated['path'],'local');
+    $path = $validated['image']->store($validated['path'] . '/' . $validated['user_id'],'local');
 
        return response()->json([
             'status'=> 200,
@@ -43,10 +44,11 @@ class ImageController extends Controller
     try{
 
     $validated = $request->validate([
-        'path'=> 'required|string'
+        'path' => 'required|string',
+        
     ]);
 
-    $path = $validated['path'];
+    $path = $validated['path'] ;
 
     if(!Storage::disk('local')->exists($path)){
         return response()->json([
