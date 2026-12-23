@@ -15,10 +15,11 @@ class ImageController extends Controller
     try{
 
     $validated = $request->validate([
+        'path' => 'required|string',
         'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:10240'
     ]);
 
-    $path = $validated['image']->store('room-photos','local');
+    $path = $validated['image']->store($validated['path'],'local');
 
        return response()->json([
             'status'=> 200,
